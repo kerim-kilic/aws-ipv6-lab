@@ -7,7 +7,8 @@ internet that is still half IPv4, one at a time: an egress-only internet gateway
 for NAT64. At every step the instance reports what it can resolve and reach, including AWS's own APIs through their
 default and dual-stack endpoints. Three more steps test the dual-stack subnet on its own, the way most teams start:
 IPv6 added next to IPv4, what changes when they do, and whether an S3 gateway endpoint still keeps S3 and ECR traffic
-off the NAT gateway. It does in the dual-stack subnet, and doesn't in the IPv6-only one.
+off the NAT gateway. It does in the dual-stack subnet, and doesn't in the IPv6-only one. It goes with the article
+[Coming from IPv4: where to start with IPv6 on AWS](https://kerim-kilic.com/articles/ipv6-on-aws-where-to-start/).
 
 Everything is built in one sitting and destroyed at the end. The captured output from my own runs is in
 [`captures/scrubbed/`](captures/scrubbed/), with account, resource and address details replaced. Steps 1 to 4 come from
