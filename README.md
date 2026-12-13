@@ -144,8 +144,8 @@ Then delete the access key you used, if it was a temporary one.
 ## Checks
 
 Every push and pull request runs [`checks.yml`](.github/workflows/checks.yml): Terraform formatting and validation,
-TFLint with the AWS ruleset, ShellCheck on the scripts, actionlint on the workflow, and the scrubber's tests. None of
-them need AWS credentials. To run the same checks locally:
+TFLint with the AWS ruleset, ShellCheck on the scripts, actionlint on the workflow, a gitleaks scan of the git history
+for secrets, and the scrubber's tests. None of them need AWS credentials. To run the same checks locally:
 
 ```sh
 terraform fmt -check -recursive terraform
@@ -154,6 +154,8 @@ tflint --init --chdir=terraform && tflint --chdir=terraform
 shellcheck scripts/*.sh instance/*.sh
 actionlint   # or: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12
 python3 -m unittest discover -s scripts
+docker run --rm -v "$PWD:/repo:ro" -w /repo -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory \
+  -e GIT_CONFIG_VALUE_0=/repo zricethezav/gitleaks:v8.30.1 git --redact .
 ```
 
 ## Shortcuts taken
